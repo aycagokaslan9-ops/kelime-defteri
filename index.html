@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelime defteri</title>
+<meta name="claude:search" content="Bir YDS kelime çalışma oyunu: İngilizce kelimeleri Türkçe anlamları, eş anlamlıları ve örnek cümleleriyle sorar. Bilinmeyen kelimeler aralıklı tekrar (Leitner kutuları) ile tekrar tekrar karşına çıkar. Tüm kelimeleri baştan sona dolaşan bir tekrar modu; çoktan seçmeli, cümle, eş anlam ve önce hatırla soruları var; canlı fosforlu yeşil, mavi ve turuncu renklerle tasarlanmış bir flashcard oyunu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101410);--card:light-dark(#ffffff,#181d17);--ink:light-dark(#141814,#eef3ea);
+--mute:light-dark(#4f574d,#b3bcae);--line:light-dark(#e3e7df,#2a3128);--hl:#8ef52a;--hlink:#102006;
+--soft:light-dark(#e2fcc9,#1d3311);--bad:light-dark(#f0264a,#ff6b84);--badsoft:light-dark(#ffe3e8,#3a1620);--pen:light-dark(#2347ff,#8fa8ff);--hot:#ff7a00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+.band{padding:clamp(20px,3.5vw,40px) max(5vw,16px)}
+header{background:var(--hl);color:var(--hlink);border-bottom:3px solid var(--ink)}
+.top{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0;font-weight:700;flex:1}
+h1 small{display:block;font:500 17px/1.3 Lexend,sans-serif;margin-top:6px}
+.pill{background:var(--hot);color:#fff;border-radius:99px;padding:6px 14px;font-weight:600;font-size:15px;white-space:nowrap}
+main{max-width:880px;margin:0 auto;padding:24px max(5vw,16px) 48px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:clamp(20px,4vw,36px);box-shadow:6px 6px 0 var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}}
+.big{font-size:clamp(56px,10vw,88px);font-weight:700;line-height:1;color:var(--pen)}
+.lead{font-size:20px;margin:6px 0 20px}
+.btn{border:2px solid var(--ink);background:#2f52ff;color:#fff;box-shadow:3px 3px 0 var(--ink);border-radius:12px;padding:12px 22px;min-height:48px;font-weight:600;font-size:17px}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar{display:flex;height:16px;border-radius:99px;overflow:hidden;background:var(--line);border:2px solid var(--ink)}
+.bar i{display:block;height:100%}
+.legend{display:grid;gap:8px;margin-top:14px}
+.legend div{display:flex;justify-content:space-between;gap:10px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px;border:1.5px solid var(--ink)}
+h2{font-size:24px;margin:36px 0 12px;line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--ink);border-radius:99px;padding:5px 12px;font-size:15px;background:var(--card)}
+.chip b{background:var(--bad);color:#fff;border-radius:99px;padding:0 7px;margin-left:6px;font-size:13px}
+.hand{font-weight:600;color:var(--pen);line-height:1.35}
+.mark{background:var(--hl);color:var(--hlink);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .12em;border-radius:3px}
+:root[data-theme=dark] .mark,.dk .mark{color:var(--hlink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mark{color:var(--hlink)}}
+details{border-top:2px solid var(--ink);margin-top:36px;padding-top:8px}
+summary{cursor:pointer;font-weight:600;font-size:20px;padding:10px 0;min-height:44px}
+.list{width:100%;border-collapse:collapse;font-size:15px}
+.list td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.list td:first-child{font-weight:600}
+.boxes{white-space:nowrap}
+.boxes i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:2px;background:var(--line)}
+.boxes i.on{background:var(--hl);outline:1px solid var(--ink)}
+.note{color:var(--mute);font-size:14px;margin-top:28px}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:6px}#sync{font-size:13px;font-weight:500;text-align:right}
+.ent{opacity:.7;font-size:14px}@media(hover:none){.ent,.opt kbd{display:none}}
+@media(max-width:560px){header.band{padding-block:14px}h1{font-size:28px}h1 small{display:none}main{padding-top:16px}.card{padding:18px;box-shadow:4px 4px 0 var(--ink)}.opts{gap:10px;margin-top:16px}#fb .btn{width:100%}#sync{max-width:170px}}
+button{touch-action:manipulation}
+/* quiz */
+.qtop{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.qtop .bar{flex:1;height:12px}
+.qtop .bar i{background:var(--hl)}
+.x{border:0;background:none;font-size:15px;color:var(--mute);min-height:44px;padding:0 6px}
+.combo{font-weight:700;font-size:16px;white-space:nowrap;color:var(--hot)}
+.ask{color:var(--mute);font-size:16px;font-weight:500;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tag{background:var(--hl);color:var(--hlink);border-radius:6px;padding:0 8px;font-size:13px;font-weight:600}
+.word{font-size:clamp(34px,6vw,52px);font-weight:700;line-height:1.1;margin:4px 0 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.word.tr{color:var(--pen);font-size:clamp(28px,5vw,40px);line-height:1.2}
+.say{border:2px solid var(--ink);background:var(--card);border-radius:50%;width:44px;height:44px;display:inline-grid;place-items:center;flex:none}
+.say svg{width:20px;height:20px}
+.sent{font-size:20px;margin:8px 0 4px}
+.blank{display:inline-block;min-width:110px;border-bottom:3px solid var(--ink);margin:0 4px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{text-align:left;border:2px solid var(--ink);background:var(--card);border-radius:12px;padding:12px 14px;min-height:56px;font-size:18px;display:flex;gap:12px;align-items:center;transition:transform .08s}
+.opt:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+.opt kbd{font:700 14px Lexend,sans-serif;background:#2f52ff;color:#fff;border-radius:7px;padding:2px 8px;flex:none}
+.opt:nth-child(2) kbd{background:var(--hot)}.opt:nth-child(3) kbd{background:#e0219b}.opt:nth-child(4) kbd{background:#00a8a0}
+.opt.ok kbd,.opt.no kbd{background:var(--ink);color:var(--bg)}
+.opt.hand{font-size:18px}
+.opt.ok{background:var(--hl);color:var(--hlink);border-color:var(--hlink)}
+.opt.no{background:var(--badsoft);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.opts[hidden]{display:none}#think{margin-top:20px}#think p{margin:0 0 12px;font-weight:500}
+.clue{margin:6px 0 0;font-size:17px}
+.all{margin-bottom:24px}.allt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}.allt h2{margin:0;font-size:24px}.allt b,.qtop>b{flex:none}.allt b{font-size:24px;color:var(--pen);white-space:nowrap}.all p{margin:12px 0 16px}
+.fb{margin-top:22px;border-radius:14px;padding:18px 20px;border:2px solid var(--ink)}
+.fb.good{background:var(--soft);border-color:#3fae0f}
+.fb.bad{background:var(--badsoft);border-color:var(--bad)}
+.fb h3{margin:0 0 6px;font-size:20px}
+.fb.bad h3{color:var(--bad)}
+.fb p{margin:6px 0}
+.fb .m{font-size:17px}
+.fb .ex{font-style:italic}
+.fb .syn{font-size:16px;color:var(--ink)}
+.fb .tip{font-size:15px;border-left:4px solid var(--hl);padding-left:10px}
+.fb .row{margin-top:12px}
+.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.97)}60%{transform:scale(1.02)}100%{transform:none}}
+.shake{animation:shake .35s ease}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+@media(prefers-reduced-motion:reduce){.pop,.shake{animation:none}.opt{transition:none}}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.sum div{border:2px solid var(--ink);border-radius:12px;padding:12px}
+.sum b{display:block;font-size:34px;line-height:1.1}
+.sum span{font-size:14px;color:var(--mute)}
+.miss{display:grid;gap:8px;margin:10px 0 22px}
+.miss div{border-bottom:1px solid var(--line);padding:6px 0}
+.danger{color:var(--bad);border-color:var(--bad);background:transparent}
+</style>
+</head>
+<body>
+<header class="band"><div class="top"><h1>Kelime defteri<small>bilmediğin kelime tekrar tekrar gelir</small></h1><div class="side"><span class="pill" id="xp">0 XP</span><span id="sync" data-s="load" role="status"></span></div></div></header>
+<main id="app"><p>Yükleniyor…</p></main>
+<script>
+{
+/* [en, Türkçe, örnek cümle ({} = kelime), grup, eş anlamlılar (|), not, sayfa] */
+const W=[
+["a wide range of","çok çeşitli, geniş bir yelpazede","The shop sells {a wide range of} books.","var","","",66],
+["across the world","dünya çapında, dünyanın her yerinde","The song became popular {across the world}.","","throughout the world","",66],
+["indispensable","vazgeçilmez, olmazsa olmaz","A good dictionary is {indispensable} for language learners.","ess","essential","",66],
+["provide","sağlamak, temin etmek","The school {provides} free lunch for its students.","give","supply","",66],
+["convenient","kullanışlı, elverişli, uygun","Online shopping is a {convenient} way to buy food.","uyg","handy","Notta “konforlu” yazıyordu; anlamı “kullanışlı / işe uygun”. Konforlu = comfortable.",66],
+["comprehend","anlamak, kavramak","Some students find it hard to {comprehend} long texts.","und","understand|grasp","",66],
+["indigenous","yerli (bir bölgeye ait)","The {indigenous} people of the area speak their own language.","","native","Sıfattır: “yerli”. “Yerliler” = indigenous people.",66],
+["roll out","piyasaya sürmek, kullanıma sunmak","The company {rolled out} its new app last week.","laun","launch","Notta “ilan etmek” yazıyordu; doğrusu “kullanıma sunmak”.",66],
+["comprehensive","kapsamlı, geniş çaplı","The report gives a {comprehensive} picture of the problem.","","complete|thorough","",66],
+["facilitate","kolaylaştırmak, mümkün kılmak","New technology has {facilitated} communication between countries.","","make possible|ease","",66],
+["aspire","arzulamak, hedeflemek","She {aspires} to become a doctor.","aim","aim","Kalıp: aspire to (do) something.",66],
+["indifferent","kayıtsız, ilgisiz","He seemed {indifferent} to the results of the election.","","unconcerned","Kalıp: indifferent to something.",66],
+["extend","genişletmek, uzatmak","The library {extended} its opening hours.","","expand","",66],
+["examine","incelemek","The doctor {examined} the patient carefully.","","analyze|inspect","",66],
+["render","sağlamak, sunmak; (hale) getirmek","The charity {renders} help to refugees.","give","give","render + sıfat: “bir hale getirmek” (render it useless).",66],
+["overlook","gözden kaçırmak, göz ardı etmek","Small mistakes are often {overlooked} in long reports.","","miss|ignore","Notta “yukarıdan bakmak” yazıyordu; o anlamı da var ama YDS'de çoğunlukla “gözden kaçırmak”.",66],
+["improve","geliştirmek, iyileştirmek","Regular practice will {improve} your English.","imp","enhance","",67],
+["condition","rahatsızlık, hastalık; durum","Asthma is a common {condition} among children.","dis","disorder","",67],
+["develop a condition","bir hastalığa yakalanmak","Smokers are more likely to {develop a condition} such as lung disease.","dis","","",67],
+["innovative","yenilikçi","The company is known for its {innovative} designs.","","original|inventive","",67],
+["state","belirtmek, ifade etmek","The minister {stated} that taxes would not rise.","","declare","",67],
+["achieve","başarmak, elde etmek","You can {achieve} your goals if you work hard.","","accomplish|attain","",67],
+["incidence","görülme sıklığı, oran","There is a high {incidence} of flu in winter.","","rate|frequency","",67],
+["narrow","dar","The street was too {narrow} for two cars.","","","Zıttı: wide (geniş).",67],
+["wide","geniş","The river is very {wide} near the sea.","var","broad","Zıttı: narrow (dar).",67],
+["primarily","öncelikle, esas olarak","The course is {primarily} for beginners.","","mainly|mostly|chiefly","Notta “primaly” yazıyordu; doğru yazımı primarily.",67],
+["distinctly","açıkça, belirgin şekilde","I {distinctly} remember meeting him.","clr","clearly","",67],
+["fraction","küçük bir kısım, bir parça","Only a {fraction} of the money was spent on education.","","proportion|portion","",67],
+["vague","belirsiz, bulanık, muğlak","His answer was so {vague} that nobody understood it.","","blurred|unclear","",67],
+["treat","tedavi etmek","Antibiotics are used to {treat} infections.","","cure","treat ayrıca “davranmak” ve “ikram etmek” anlamına da gelir.",67],
+["at hand","el altında, yakında","Help is {at hand} for students who need it.","","near|close","",67],
+["shrink","küçülmek, çekmek","Wool sweaters can {shrink} in hot water.","small","contract","Notta “büzülmek” yazıyordu; “küçülmek” daha genel karşılığı.",68],
+["take hold","yerleşmek, yaygınlaşmak, kök salmak","The new idea began to {take hold} among young people.","","catch on","Notta “ele geçirmek” yazıyordu; metindeki anlamı “yaygınlaşmak”.",68],
+["range","çeşit, yelpaze","The store offers a wide {range} of products.","var","variety","",68],
+["purchase","satın alma; satın almak","The {purchase} of a house is a big decision.","buy","acquisition|buy","",68],
+["resort to","(çare olarak) başvurmak","When talks failed, they {resorted to} violence.","","turn to","",68],
+["slightly","biraz, hafifçe","Prices have risen {slightly} this year.","","to some degree|a little","",68],
+["maintain","sürdürmek, korumak; bakımını yapmak","It is hard to {maintain} a healthy diet when you travel.","keep","sustain|retain|preserve","“maintained by the local authorities” = yerel yönetimlerce bakımı yapılan / işletilen.",68],
+["perception","algı, algılama","Advertising changes our {perception} of a product.","","","conception ≠ perception: conception = kavram, anlayış.",68],
+["on the wane","azalmakta, zayıflamakta","Interest in the old TV show is {on the wane}.","small","declining|getting smaller","",68],
+["assume","varsaymak","I {assume} you have already read the text.","","presume|suppose","",68],
+["cope with","başa çıkmak","Many students cannot {cope with} exam stress.","","deal with|handle","",68],
+["rely on","güvenmek, -e bağlı olmak","Many people {rely on} their phones for directions.","dep","depend on","",68],
+["refrain from","-den kaçınmak, uzak durmak","Please {refrain from} smoking in the building.","","abstain from|avoid","",68],
+["take for granted","çantada keklik saymak, olağan karşılamak","We should never {take for granted} the people who help us.","","","",68],
+["receive","almak (kendisine gelen bir şeyi)","Did you {receive} my email?","","get","",68],
+["deceptive","aldatıcı, yanıltıcı","The calm sea was {deceptive}; the currents were dangerous.","mis","misleading","illusion (yanılsama) ile aynı kökten düşün.",68],
+["acquisition","edinim; satın alma","Language {acquisition} is easier for children.","buy","purchase","",68],
+["currently","şu anda, halihazırda","She is {currently} working on her thesis.","","presently|now","",42],
+["gradually","kademeli olarak, yavaş yavaş","The weather {gradually} became warmer.","","slowly|step by step","",42],
+["dramatically","önemli ölçüde, çarpıcı biçimde","The number of tourists has increased {dramatically}.","","significantly|drastically","drastically daha çok “köklü, sert” değişimler için kullanılır.",42],
+["permanently","kalıcı olarak","The factory was closed {permanently}.","","for good","",42],
+["be associated with","ile ilişkilendirilmek","Red {is associated with} love and danger.","","be linked to","Edilgen yapı: “ilişkilendirilmek”.",42],
+["still","kıpırdamadan, hareketsiz","The children could not sit {still} for long.","","motionless","Zarf olarak “hâlâ” demek; “sit still” kalıbında “kıpırdamadan”.",42],
+["various","çeşitli","The museum has {various} paintings from different periods.","var","different|diverse","",42],
+["combat","mücadele etmek, savaşmak","The government is trying to {combat} corruption.","","fight|battle","",42],
+["accelerate","hızlandırmak, hızlanmak","The new policy {accelerated} economic growth.","","speed up","",42],
+["launch","fırlatmak; piyasaya sürmek; başlatmak","The space agency {launched} a new rocket yesterday.","laun","","launch a project / a rocket / a product.",42],
+["evacuate","tahliye etmek, boşaltmak","Residents were {evacuated} before the flood.","","clear","",42],
+["profound","derin, büyük, köklü","The war had a {profound} effect on the country.","","deep|intense","Kalıp: a profound effect / impact / influence.",42],
+["employ (people)","istihdam etmek, işe almak","The factory {employs} 500 workers.","emp","hire","",42],
+["employ (a method)","kullanmak, faydalanmak","The researchers {employed} a new method in the study.","emp","use|utilize","",42],
+["dense","yoğun, sık","They got lost in the {dense} forest.","int","thick|heavy","dense forest = sık orman.",43],
+["intense","yoğun, şiddetli","The athletes went through {intense} training.","int","intensive|strong","intensive care = yoğun bakım.",43],
+["erroneous","hatalı, yanlış","The report was based on {erroneous} data.","","incorrect|wrong","Notta “yalan yanlış” yazıyordu; “yalan” kasıt anlamı katar, bu kelimede yok.",43],
+["modest","mütevazı; ölçülü, küçük çaplı","Despite his success, he remained {modest}.","","humble","",43],
+["dependent","bağımlı","Young children are {dependent} on their parents.","dep","reliant","Kalıp: dependent on / upon.",43],
+["fatal","ölümcül","The disease can be {fatal} if it is not treated.","","deadly|lethal","Notta “kritik” de yazıyordu; esas anlamı “ölümcül”.",43],
+["peer","akran","Teenagers are strongly influenced by their {peers}.","","","",43],
+["estimated","tahmini, yaklaşık","An {estimated} two million people visited the city.","est","approximate","",43],
+["superficial","yüzeysel, sığ","He has only a {superficial} knowledge of the subject.","","shallow","",43],
+["misleading","yanlış yönlendiren, yanıltıcı","The advertisement was {misleading}.","mis","deceptive","",43],
+["reluctant","isteksiz, gönülsüz","She was {reluctant} to admit her mistake.","","unwilling","",43],
+["require","gerektirmek, ihtiyaç duymak","This job {requires} good English.","","need","Fiildir. “İhtiyaç” (isim) = requirement.",43],
+["creature","canlı, yaratık","The octopus is an intelligent {creature}.","","","",43],
+["for the sake of","uğruna, hatırına, … için","They stayed together {for the sake of} their children.","","","",43],
+["take up","(bir uğraşa) başlamak","He {took up} painting after he retired.","","start","",43],
+["intrude","izinsiz girmek, (özel hayata) burnunu sokmak","Reporters should not {intrude} on people's private lives.","izn","break into|invade","Kalıp: intrude on / into something.",72],
+["intrusive","rahatsız edici, özel alana giren","Many users find pop-up ads {intrusive}.","izn","invasive","Notta “izinsiz” yazıyordu; tam karşılığı “özel alana girip rahatsız eden”.",72],
+["incursion","izinsiz giriş, akın","The army stopped an {incursion} across the border.","izn","intrusion|invasion","İsimdir: “izinsiz giriş”. Notta sadece “izinsiz” yazıyordu.",72],
+["violation","ihlal, çiğneme","Using the photo without permission is a {violation} of the law.","ihl","breach","İsimdir: “ihlal”. “İhlal etmek” = violate.",72],
+["breach","ihlal, (kural, sözleşme) bozma","Sharing the file was a clear {breach} of the contract.","ihl","violation","",72],
+["estimate","tahmin etmek","Experts {estimate} that prices will double next year.","est","approximate|guess","Metinde fiil: “has estimated that…” = tahmin etti. Sıfat hali estimated = tahmini.",72],
+["appropriate","uygun, yerinde","Jeans are not {appropriate} for a formal dinner.","uyg","proper|suitable","",72],
+["assist","yardım etmek","Volunteers {assisted} the elderly during the storm.","","help|aid","",72],
+["applicable to","için geçerli, -e uygulanabilir","This rule is {applicable to} all students.","","relevant to","",72],
+["staff","personel, çalışanlar","The hotel {staff} were friendly and helpful.","","personnel|employees","Topluluk ismidir: tek bir kişiyi değil, tüm çalışanları anlatır.",72],
+["offence","suç, kabahat; gücendirme","Driving without a licence is a serious {offence}.","","crime","Amerikan İngilizcesinde offense. take offence = alınmak, gücenmek.",72],
+["a deluge of","sel gibi, çok yoğun miktarda","The company received {a deluge of} complaints.","","a flood of","deluge = sel, tufan.",72],
+["suffer from","muzdarip olmak, (hastalık) çekmek","Many office workers {suffer from} back pain.","","","",44],
+["remain","kalmak, (aynı durumda) olmaya devam etmek","The door must {remain} closed at night.","","stay","",44],
+["persist in","ısrar etmek, inatla devam etmek","If you {persist in} breaking the rules, you will be punished.","isr","","Notta “pesist” yazıyordu; doğru yazımı persist.",44],
+["insist on","ısrar etmek, diretmek","She always {insists on} paying the bill.","isr","","insist on + -ing: She insists on paying.",44],
+["perish","can vermek, yok olmak; (gıda) bozulmak","Hundreds of sailors {perished} in the storm.","","die","perishable = çabuk bozulan.",44],
+["enhance","geliştirmek, artırmak","Good lighting can {enhance} the look of a room.","imp","improve|boost","",44],
+["adequate","yeterli","The old building does not have {adequate} heating.","","sufficient|enough","",44],
+["durable","dayanıklı, sağlam","These boots are made of {durable} leather.","","long-lasting|sturdy","",44],
+["fruitful","verimli, sonuç veren","The two leaders had a {fruitful} meeting.","","productive","Notta “bereketli” yazıyordu; toplantı, sonuç, iş birliği için “verimli”.",44],
+["ignorance","cehalet, bilgisizlik","The mistake was caused by {ignorance} of the rules.","","lack of knowledge","ignore (görmezden gelmek) ile karıştırma.",45],
+["outcome","sonuç","Nobody could predict the {outcome} of the election.","","result|consequence","",45],
+["expenditure","harcama, gider","The government increased its {expenditure} on health.","","spending","",45],
+["abandon","terk etmek, vazgeçmek","The sailors had to {abandon} the sinking ship.","","leave|give up","",45],
+["install","kurmak, monte etmek","We {installed} a new alarm system at home.","","set up","",45]
+];
+/* akılda tutma ipuçları */
+const HOOK={
+"a wide range of":"range = yelpaze. “Geniş bir yelpaze” → çok çeşitli.",
+"across the world":"across = bir uçtan öbür uca. Dünyanın bir ucundan öbürüne.",
+"indispensable":"in- (değil) + dispense with (onsuz yapmak) → onsuz yapılamaz.",
+"provide":"İnternet “provider”ı = sağlayıcı. provide = sağlamak.",
+"comprehend":"“Reading comprehension” = okuduğunu anlama. comprehend = anlamak.",
+"comprehensive":"comprehend anlamak, comprehensive ise “her şeyi içine alan”. İkisini karıştırma.",
+"facilitate":"Latince facilis = kolay. facilitate = kolaylaştırmak.",
+"extend":"Saç “extension”ı = uzatma. extend = uzatmak.",
+"examine":"exam = sınav, muayene. examine = incelemek.",
+"improve":"“Improve your English” = İngilizceni geliştir.",
+"condition":"“Heart condition” = kalp rahatsızlığı.",
+"develop a condition":"develop burada “geliştirmek” değil: hastalık sende gelişir, yani yakalanırsın.",
+"innovative":"nov- = yeni (novel, renovate). innovative = yenilikçi.",
+"state":"statement = açıklama, beyan. state = belirtmek.",
+"achieve":"Oyunlardaki “achievement” = başarı. achieve = başarmak.",
+"incidence":"incident = olay, incidence = o olayın ne sıklıkta görüldüğü.",
+"distinctly":"distinct = belirgin. distinctly = belirgin şekilde.",
+"fraction":"Matematikte fraction = kesir. Kesir = bütünün küçük bir parçası.",
+"vague":"Fransızca vague = dalga. Dalgalı suda her şey bulanık görünür.",
+"at hand":"Kelimesi kelimesine “elde”. Elinin altında, yakınında.",
+"range":"Fiyat aralığı = price range. En düşükten en yükseğe yelpaze.",
+"purchase":"Uygulamadaki “in-app purchase” = uygulama içi satın alma.",
+"resort to":"“Last resort” = son çare. resort to = çareyi onda aramak.",
+"slightly":"slight = hafif, ufak. slightly = hafifçe.",
+"assume":"Kanıt yok ama öyle sayıyorsun. assumption = varsayım.",
+"cope with":"cope with stress = stresle başa çıkmak. Hep “with” ile gelir.",
+"rely on":"reliable = güvenilir. rely on = güvenmek.",
+"refrain from":"Fren gibi düşün: kendini frenle, uzak dur. Hep “from” ile gelir.",
+"take for granted":"granted = verilmiş. “Zaten verilmiş” sayıp değerini bilmemek.",
+"receive":"receiver = alıcı. receive = almak.",
+"acquisition":"acquire = edinmek. Şirket satın almalarına da acquisition denir.",
+"currently":"current = şu anki, güncel. currently = şu anda.",
+"gradually":"grade = basamak, derece. Basamak basamak → yavaş yavaş.",
+"permanently":"“Permanent marker” = çıkmayan, kalıcı kalem.",
+"various":"vary = çeşitlenmek, variety = çeşitlilik, various = çeşitli.",
+"combat":"“Kombat” sporları = dövüş sporları. combat = savaşmak.",
+"accelerate":"Arabadaki accelerator = gaz pedalı. Bas, hızlan.",
+"evacuate":"vac- = boş (vacuum, vacant). evacuate = boşaltmak.",
+"employ (people)":"employee = çalışan, employer = işveren. employ = işe almak.",
+"employ (a method)":"Nesneye bak: insan varsa “işe almak”, yöntem varsa “kullanmak”.",
+"peer":"“Peer pressure” = akran baskısı.",
+"estimated":"“Estimated time of arrival” = tahmini varış saati (ETA).",
+"superficial":"super (üst) + face (yüz). Yalnızca üst yüzde kalan → yüzeysel.",
+"misleading":"mis- (yanlış) + lead (yönlendirmek).",
+"reluctant":"Ayak sürüyen birini düşün. Kalıp: reluctant to do something.",
+"creature":"create = yaratmak. creature = yaratılmış olan, canlı.",
+"for the sake of":"“For God's sake” = Tanrı aşkına. sake = hatır.",
+"take up":"take up a hobby = bir hobiye başlamak. Zıttı: give up (bırakmak).",
+"breach":"“Data breach” = veri ihlali.",
+"appropriate":"proper = uygun; appropriate içinde de “propr” var.",
+"assist":"Basketbolda, futbolda asist = gol için yardım.",
+"applicable to":"apply = uygulamak + -able = -ebilir → uygulanabilir.",
+"suffer from":"Neden acı çekiyorsun? “from” ile söylenir: suffer from a disease.",
+"remain":"the remaining time = kalan süre. remain = kalmak.",
+"enhance":"“Enhanced photo” = iyileştirilmiş fotoğraf.",
+"adequate":"equ- = eşit (equal). İhtiyaca eşit → yeterli.",
+"durable":"dur- = sürmek (during, duration). Uzun süren → dayanıklı.",
+"outcome":"come out = ortaya çıkmak. outcome = ortaya çıkan sonuç.",
+"expenditure":"expend / spend = harcamak, expensive = pahalı. Hepsi para harcama ailesi.",
+"abandon":"“Abandoned house” = terk edilmiş ev.",
+"on the wane":"“Waning moon” = küçülen ay. on the wane = azalmakta.",
+"modest":"modest ve mütevazı: ikisi de m ile başlar.",
+"install":"Telefona uygulama “install” etmek = kurmak."
+};
+const words=W.map(([en,tr,ex,g,syn,note,p],i)=>({id:en.toLowerCase().replace(/[^a-z]+/g,'-'),en,tr,ex,g,syn:syn?syn.split('|'):[],note,p,hook:HOOK[en]||''}));
+const byId=Object.fromEntries(words.map(w=>[w.id,w]));
+const form=w=>(w.ex.match(/\{(.+?)\}/)||[])[1]||w.en;
+const base=w=>w.en.replace(/\s*\(.*\)/,'');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const INT=[0,1,2,4,7,15,30],MAX=6,ROUND=12,NEWMAX=7;
+const today=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const LS='kelime-defteri-v1';
+const LAST=[72,44,45]; /* en son eklenen sayfalar */
+const fresh0=()=>({v:1,w:{},xp:0,streak:0,last:0,rst:0,round:'',rt:0,pass:1});
+const copy=o=>JSON.parse(JSON.stringify(o));
+let S=fresh0();
+try{const x=JSON.parse(localStorage.getItem(LS));if(x&&x.w)S=Object.assign(fresh0(),x)}catch(e){}
+const st=id=>S.w[id]||(S.w[id]={b:0,due:0,l:0,n:0});
+const seen=w=>(S.w[w.id]?.n||0)>0;
+const app=document.getElementById('app');
+let R=null,view='load',resetArm=false;
+
+/* ---------- kayıt ----------
+   Her cevap önce bu cihaza, sonra hesaba yazılır. Hesaba yalnızca değişen kelimeler gider,
+   böylece telefon ve bilgisayar birbirinin kaydını silmez. */
+let ref=null,known=false,exists=false,saving=false,meta=false,full=false,tries=0,timer=0,state='local';
+const dirty=new Set();
+const LABEL={local:'Bu cihazda kayıtlı',load:'Kayıt yükleniyor…',busy:'Kaydediliyor…',ok:'Hesabına kaydedildi',wait:'Bağlantı bekleniyor, bu cihazda kayıtlı'};
+function status(x){state=x;const e=document.getElementById('sync');e.textContent=LABEL[x];e.dataset.s=x}
+function store(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function save(id){if(id)dirty.add(id);meta=true;store();push()}
+async function push(){
+  if(!ref||!known||saving||!(meta||full||dirty.size))return;
+  clearTimeout(timer);saving=true;status('busy');
+  const ids=[...dirty],all=full||!exists,m=meta;
+  const body=copy(S);
+  if(!all)body.w=Object.fromEntries(ids.filter(i=>S.w[i]).map(i=>[i,copy(S.w[i])]));
+  dirty.clear();meta=false;full=false;
+  let bad=null;
+  try{await (all?ref.set(body):ref.update(body));exists=true;tries=0}
+  catch(e){bad=e||{};ids.forEach(i=>dirty.add(i));meta=m||meta;full=full||all}
+  saving=false;
+  if(!bad){status('ok');push();return}
+  status('wait');
+  if(tries<6)timer=setTimeout(push,Math.min(60000,1500*2**tries++)+Math.random()*500);
+}
+/* a: bu cihaz, b: hesap. En son cevaplanan kazanır. */
+function newer(a,b){return (a.t||0)-(b.t||0)||(a.n||0)-(b.n||0)}
+function merge(raw){
+  if(!raw||!raw.w)return;
+  const r=copy(raw); /* gelen kayıt salt okunur; kopyalamadan değiştirilemez */
+  const lr=S.rst||0,rr=r.rst||0;
+  if(rr>lr){S=Object.assign(fresh0(),r);dirty.clear();store();return}
+  if(lr>rr){full=true;return}
+  for(const [id,v] of Object.entries(r.w)){
+    const m=S.w[id];
+    if(!m){S.w[id]=v;continue}
+    const d=newer(m,v);
+    if(d<0)S.w[id]=v;
+    else if(d>0){
+      if((m.n||0)<(v.n||0)){ /* hesap yüklenmeden cevaplanmış: eski seviyeyi koru */
+        if(m.b>0&&v.b>m.b){m.b=v.b;m.due=Math.max(m.due,m.due-INT[1]+INT[m.b])}
+        m.n+=v.n;m.l=(m.l||0)+(v.l||0);
+      }
+      dirty.add(id);
+    }
+  }
+  for(const id of Object.keys(S.w))if(!r.w[id]&&S.w[id].n)dirty.add(id);
+  if((S.xp||0)>(r.xp||0))meta=true;
+  S.xp=Math.max(S.xp||0,r.xp||0);S.pass=Math.max(S.pass||1,r.pass||1);
+  if((r.last||0)>(S.last||0)||((r.last||0)===(S.last||0)&&(r.streak||0)>(S.streak||0))){S.last=r.last;S.streak=r.streak}
+  if((r.rt||0)>(S.rt||0)){S.rt=r.rt;S.round=r.round||''}
+  store();
+}
+function connect(){return new Promise(done=>{
+  if(!self.claude?.use){status('local');done();return}
+  status('load');
+  const slow=setTimeout(()=>{if(!known)status('wait');done()},10000);
+  const off=()=>{clearTimeout(slow);ref=null;status('local');done()};
+  (async()=>{
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    const uid=db&&user?await user.id():null;
+    if(!uid){off();return}
+    ref=db.doc('data/users/'+uid+'/progress');
+    ref.onSnapshot(snap=>{
+      if(snap.metadata?.hasPendingWrites)return;
+      const cached=!!snap.metadata?.fromCache;
+      if(snap.exists)merge(snap.data());
+      if(cached)return;
+      exists=snap.exists;
+      if(!known){known=true;clearTimeout(slow);if(!exists&&Object.keys(S.w).length)full=true;done()}
+      if(!saving)status('ok');
+      push();
+      if(view==='home')home();
+    },off);
+  })().catch(off);
+})}
+const wake=()=>{if(document.visibilityState==='visible'){tries=0;push();if(view==='home')home()}};
+document.addEventListener('visibilitychange',wake);addEventListener('online',wake);
+/* yarım kalan tur */
+/* “Hepsi” turu kelimelerin kendi kaydından (p = bitirildiği tekrar no) sürer, ayrıca saklanmaz */
+const passDone=()=>words.filter(w=>S.w[w.id]?.p===(S.pass||1)).length;
+function keepRound(){if(R?.mode==='all')return;S.round=R?JSON.stringify({q:R.q,i:R.ans?R.i+1:R.i,miss:R.miss,cf:R.cf,wrongN:R.wrongN,ok:R.ok,bad:R.bad,combo:R.combo,best:R.best,xp:R.xp,mode:R.mode,day:today()}):'';S.rt=Date.now()}
+function openRound(){try{const x=JSON.parse(S.round);if(x&&x.day===today()&&x.i<x.q.length&&x.q.every(i=>byId[i]))return x}catch(e){}return null}
+
+/* ---------- tur kurma ---------- */
+function buildRound(mode){
+  const t=today();
+  let ids;
+  if(mode==='all'){
+    if(passDone()>=words.length)S.pass=(S.pass||1)+1;
+    ids=words.filter(w=>S.w[w.id]?.p!==S.pass).map(w=>w.id);
+  }else if(mode==='hard'){
+    ids=words.filter(w=>(S.w[w.id]?.l||0)>0).sort((a,b)=>S.w[b.id].l-S.w[a.id].l||S.w[a.id].b-S.w[b.id].b).slice(0,ROUND).map(w=>w.id);
+  }else if(mode==='last'){
+    ids=words.filter(w=>LAST.includes(w.p)&&!seen(w)).slice(0,NEWMAX+1).map(w=>w.id);
+  }else{
+    const due=words.filter(w=>seen(w)&&S.w[w.id].due<=t).sort((a,b)=>S.w[a.id].b-S.w[b.id].b||S.w[a.id].due-S.w[b.id].due);
+    const fresh=words.filter(w=>!seen(w));
+    ids=due.slice(0,ROUND).map(w=>w.id);
+    const room=Math.min(ROUND-ids.length,NEWMAX);
+    ids.push(...fresh.slice(0,Math.max(room,ids.length?0:NEWMAX)).map(w=>w.id));
+    if(!ids.length)ids=words.filter(seen).sort((a,b)=>S.w[a.id].due-S.w[b.id].due).slice(0,10).map(w=>w.id);
+  }
+  ids=shuffle(ids);
+  R={q:ids,i:0,miss:[],cf:{},wrongN:{},ok:0,bad:0,combo:0,best:0,xp:0,mode,ans:null,typ:null};
+  next();
+}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+const any=a=>a[Math.random()*a.length|0];
+function pickType(w){
+  const s=st(w.id),syn=w.syn.length?['syn']:[];
+  if(R.cf[w.id])return any(['mcTr','fill']); /* pekiştirme: ilk sorudan farklı yönde */
+  if(R.miss.includes(w.id)||!seen(w)||s.b===0)return 'mcEn';
+  if(s.b===1)return any(['mcTr','fill']);
+  if(s.b===2)return any(['mcTr','fill',...syn]);
+  return any(['mcTr','mcEn','fill',...syn]);
+}
+/* anlamı çakışan kelimeler birbirine şık olmaz */
+const parts=w=>w.tr.split(/[,;]/).map(x=>x.replace(/\(.*?\)/g,'').trim()).filter(Boolean);
+function clash(a,b){
+  if(a.g&&a.g===b.g)return true;
+  const A=[base(a),...a.syn],B=[base(b),...b.syn];
+  return A.some(x=>B.includes(x))||parts(a).some(x=>parts(b).includes(x));
+}
+function alike(a,b){let i=0,j=0;while(i<3&&a[i]&&a[i]===b[i])i++;while(j<4&&a.at(-1-j)&&a.at(-1-j)===b.at(-1-j))j++;return i+j}
+function distract(w,n=3){
+  const pool=shuffle(words.filter(x=>x.id!==w.id&&!clash(w,x))).filter((x,i,a)=>a.findIndex(y=>base(y)===base(x))===i);
+  if(st(w.id).b<2)return pool.slice(0,n);
+  /* kelime oturdukça şıklar da birbirine benzer */
+  const near=shuffle([...pool].sort((a,b)=>alike(base(w),base(b))-alike(base(w),base(a))).slice(0,6)).slice(0,n-1);
+  return [...near,...pool.filter(x=>!near.includes(x)).slice(0,n-near.length)];
+}
+function next(){
+  if(R.i>=R.q.length){summary();return}
+  R.cf=R.cf||{};
+  const w=byId[R.q[R.i]];
+  const typ=pickType(w);
+  R.typ=typ;R.ans=null;R.hide=st(w.id).b>=3&&!R.miss.includes(w.id);R.opts=shuffle([w,...distract(w)]).map(x=>x.id);
+  quiz();
+}
+
+/* ---------- ekranlar ---------- */
+const speakOk='speechSynthesis' in self;
+const sayBtn=w=>speakOk?`<button class="say" data-say="${esc(w.id)}" aria-label="Telaffuzu dinle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>`:'';
+function speak(id){try{const u=new SpeechSynthesisUtterance(base(byId[id]));u.lang='en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function exHtml(w,blank){return esc(w.ex).replace(/\{(.+?)\}/,(m,f)=>blank?'<span class="blank"></span>':`<span class="mark">${f}</span>`)}
+function setXp(){document.getElementById('xp').textContent=(S.xp||0)+' XP'+(S.streak>1?' · '+S.streak+' gün':'')}
+
+function home(){
+  const open=app.querySelector('details')?.open;
+  R=null;view='home';setXp();resetArm=false;
+  const t=today();
+  const due=words.filter(w=>seen(w)&&S.w[w.id].due<=t).length;
+  const fresh=words.filter(w=>!seen(w)).length;
+  const learnN=words.filter(w=>seen(w)&&S.w[w.id].b<5).length;
+  const solid=words.filter(w=>seen(w)&&S.w[w.id].b>=5).length;
+  const hard=words.filter(w=>(S.w[w.id]?.l||0)>0).sort((a,b)=>S.w[b.id].l-S.w[a.id].l);
+  const lastN=words.filter(w=>LAST.includes(w.p)&&!seen(w)).length,half=openRound();
+  const todayN=Math.min(ROUND,due+Math.min(fresh,NEWMAX));
+  const pc=n=>(n/words.length*100).toFixed(1)+'%';
+  const msg=todayN?`Bugün <b>${todayN}</b> kelime seni bekliyor`+(due?` (${due} tekrar${fresh&&due<ROUND?', yeni kelimeler de var':''})`:' (hepsi yeni)'):'Bugünkü tekrarların bitti. İstersen erken tekrar yapabilirsin.';
+  const done=passDone(),N=words.length;
+  app.innerHTML=`
+  <section class="card pop all">
+    <div class="allt"><h2>Hepsini tekrar et</h2><b>${done}/${N}</b></div>
+    <div class="bar" role="img" aria-label="${N} kelimeden ${done} tanesi bitti"><i style="width:${pc(done)};background:var(--hl)"></i></div>
+    <p>${done>=N?'Bütün kelimeleri bitirdin. İstersen baştan başla.':done?`${N-done} kelime kaldı. Kaldığın yerden devam edersin.`:`${N} kelimenin hepsi sorulur. Bilemediğin, doğru yapana kadar geri gelir. İstediğin an çıkabilirsin.`}</p>
+    <button class="btn" id="all">${done>=N?'Baştan başla':done?'Devam et':'Başla'}</button>
+  </section>
+  <section class="card hero">
+    <div>
+      <div class="big">${todayN||'✓'}</div>
+      <p class="lead">${msg}</p>
+      <div class="row">
+        ${half?`<button class="btn alt" id="res">Tura devam et (${half.i+1}/${half.q.length})</button>`:''}<button class="btn alt" id="go">${half?'Yeni kısa tur':todayN?'Kısa tur':'Erken tekrar'}</button>
+        ${lastN?`<button class="btn alt" id="last">Son eklenenler (${lastN})</button>`:''}
+        ${hard.length?`<button class="btn alt" id="hard">Zor kelimeler (${hard.length})</button>`:''}
+      </div>
+    </div>
+    <div>
+      <div class="bar" role="img" aria-label="İlerleme"><i style="width:${pc(solid)};background:var(--hl)"></i><i style="width:${pc(learnN)};background:var(--pen)"></i></div>
+      <div class="legend">
+        <div><span><span class="dot" style="background:var(--hl)"></span>Kalıcı</span><b>${solid}</b></div>
+        <div><span><span class="dot" style="background:var(--pen)"></span>Öğreniliyor</span><b>${learnN}</b></div>
+        <div><span><span class="dot" style="background:var(--line)"></span>Henüz görülmedi</span><b>${fresh}</b></div>
+      </div>
+    </div>
+  </section>
+  ${hard.length?`<h2>En çok zorlandıkların</h2><div class="chips">${hard.slice(0,10).map(w=>`<span class="chip">${esc(w.en)}<b>${S.w[w.id].l}×</b></span>`).join('')}</div>`:''}
+  <details><summary>Tüm kelimeler (${words.length})</summary>
+    <div class="scroll"><table class="list"><tbody>${words.map(w=>{const s=S.w[w.id];const b=s&&s.n?s.b:-1;
+      return `<tr><td>${esc(w.en)}</td><td class="hand">${esc(w.tr)}</td><td class="boxes" aria-label="Kutu ${b<0?0:b}/6">${[1,2,3,4,5,6].map(k=>`<i class="${b>=k?'on':''}"></i>`).join('')}</td></tr>`}).join('')}</tbody></table></div>
+    <p class="row" style="margin-top:16px"><button class="btn alt danger" id="reset">İlerlemeyi sıfırla</button></p>
+  </details>
+  <p class="note">Doğru bildiğin kelime 1, 2, 4, 7, 15 ve 30 gün sonra tekrar gelir. Yeni ve yanlış yaptığın kelimeler aynı turda farklı bir soruyla yeniden gelir, ertesi gün de tekrar sorulur. ${ref?'İlerlemen hesabına kaydedilir; telefonda ve bilgisayarda aynı yerden devam edersin.':'İlerlemen yalnızca bu cihazda saklanıyor.'}</p>`;
+  if(open)app.querySelector('details').open=true;
+  if(half)document.getElementById('res').onclick=()=>{R={...half,ans:null,typ:null};next()};
+  const la=document.getElementById('last');if(la)la.onclick=()=>buildRound('last');
+  document.getElementById('all').onclick=()=>buildRound('all');
+  document.getElementById('go').onclick=()=>buildRound('normal');
+  const h=document.getElementById('hard');if(h)h.onclick=()=>buildRound('hard');
+  document.getElementById('reset').onclick=e=>{
+    if(!resetArm){resetArm=true;e.target.textContent='Emin misin? Tekrar tıkla';return}
+    S=fresh0();S.rst=Date.now();dirty.clear();full=true;save();home();
+  };
+}
+
+function quiz(){
+  view='quiz';scrollTo(0,0);
+  const w=byId[R.q[R.i]],typ=R.typ,isNew=!seen(w)&&!R.miss.includes(w.id);
+  const labels={mcEn:'Türkçe anlamı hangisi?',mcTr:'İngilizcesi hangisi?',fill:'Boşluğa hangisi gelir?',syn:'Eş anlamlısı hangisi?'};
+  let prompt='';
+  if(typ==='mcEn')prompt=`<div class="word">${esc(w.en)} ${sayBtn(w)}</div>`;
+  if(typ==='mcTr')prompt=`<div class="word tr">${esc(w.tr)}</div>`;
+  if(typ==='fill')prompt=`<p class="sent" style="font-size:24px">${exHtml(w,true)}</p><p class="clue">Anlamı: <span class="hand">${esc(w.tr)}</span></p>`;
+  if(typ==='syn')prompt=`<div class="word">${esc(w.syn[0])}</div>`;
+  const hand=typ==='mcEn',all=R.mode==='all',done=passDone();
+  const body=`${R.hide?'<div id="think"><p>Önce cevabı aklından söyle, sonra şıkları aç.</p><button class="btn" id="show">Şıkları göster</button></div>':''}
+    <div class="opts"${R.hide?' hidden':''}>${R.opts.map((id,k)=>`<button class="opt${hand?' hand':''}" data-id="${esc(id)}"><kbd>${k+1}</kbd><span>${esc(hand?byId[id].tr:base(byId[id]))}</span></button>`).join('')}</div>
+    <div class="row" style="margin-top:12px"><button class="x" id="idk">Bilmiyorum</button></div>`;
+  app.innerHTML=`
+  <div class="qtop"><button class="x" id="quit">✕ Çık</button><div class="bar"><i style="width:${all?done/words.length*100:R.i/R.q.length*100}%"></i></div>${all?`<b>${done}/${words.length}</b>`:''}<span class="combo">${R.combo>1?'Seri '+R.combo:''}</span></div>
+  <section class="card" id="qc">
+    <p class="ask"><span>${labels[typ]}</span>${isNew?'<span class="tag">Yeni kelime</span>':R.cf[w.id]?'<span class="tag">Pekiştirme</span>':R.miss.includes(w.id)?'<span class="tag" style="background:var(--bad);color:#fff">Tekrar</span>':''}</p>
+    ${prompt}${body}<div id="fb"></div>
+  </section>`;
+  document.getElementById('quit').onclick=()=>{keepRound();save();home()};
+  document.getElementById('idk').onclick=()=>answer(null);
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(b.dataset.id));
+  const sh=document.getElementById('show');
+  if(sh){sh.onclick=()=>{R.hide=false;document.getElementById('think').remove();app.querySelector('.opts').hidden=false};sh.focus({preventScroll:true})}
+  bindSay();
+  if(typ==='mcEn'&&isNew&&speakOk)speak(w.id);
+}
+function bindSay(){app.querySelectorAll('[data-say]').forEach(b=>b.onclick=e=>{e.preventDefault();speak(b.dataset.say)})}
+
+function answer(v){
+  if(R.ans)return;
+  const w=byId[R.q[R.i]],s=st(w.id),t=today();
+  const ok=v===w.id,isNew=!seen(w);
+  R.ans={ok,v};
+  if(S.last!==t){S.streak=S.last===t-1?(S.streak||0)+1:1;S.last=t}
+  const wasMissed=R.miss.includes(w.id);
+  if(ok){
+    if(R.cf[w.id]){} /* pekiştirme sorusu seviyeyi ikinci kez yükseltmez */
+    else if(wasMissed){s.b=1;s.due=t+1}
+    else if((s.due||0)<=t){ /* günü gelmeden yapılan tekrar seviyeyi şişirmez */
+      s.b=Math.min((seen(w)?s.b:0)+1,MAX);s.due=t+INT[s.b]}
+    /* yeni ya da yanlış yapılan kelime, biraz sonra farklı bir soruyla bir kez daha gelir */
+    if((isNew||wasMissed)&&!R.cf[w.id]&&R.q.length-R.i>2){R.cf[w.id]=1;R.q.splice(Math.min(R.i+8,R.q.length),0,w.id)}
+    else s.p=S.pass||1;
+    s.n=(s.n||0)+1;
+    R.combo++;R.best=Math.max(R.best,R.combo);R.ok++;
+    const g=10+Math.min(R.combo,5)*2;R.xp+=g;S.xp=(S.xp||0)+g;
+  }else{
+    s.b=0;s.due=t;s.p=0;delete R.cf[w.id];
+    for(let i=R.q.length-1;i>R.i;i--)if(R.q[i]===w.id)R.q.splice(i,1);
+    s.l=(s.l||0)+1;s.n=(s.n||0)+1;
+    if(!wasMissed)R.miss.push(w.id);
+    R.wrongN[w.id]=(R.wrongN[w.id]||0)+1;
+    R.q.splice(Math.min(R.i+3,R.q.length),0,w.id);
+    R.combo=0;R.bad++;
+  }
+  s.t=Date.now();keepRound();save(w.id);setXp();
+  app.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.id===w.id)b.classList.add('ok');else if(b.dataset.id===v)b.classList.add('no')});
+  document.getElementById('idk').disabled=true;
+  document.getElementById('think')?.remove();app.querySelector('.opts').hidden=false;
+  const card=document.getElementById('qc');card.classList.remove('pop','shake');void card.offsetWidth;card.classList.add(ok?'pop':'shake');
+  const syn=w.syn.length?`<p class="syn">Eş anlamlı: ${w.syn.map(esc).join(', ')}</p>`:'';
+  document.getElementById('fb').innerHTML=`
+  <div class="fb ${ok?'good':'bad'}">
+    <h3>${ok?(R.combo>2?'Doğru! Seri '+R.combo:'Doğru!'):(v===null?'Bu kelime tekrar gelecek':'Olmadı, bu kelime tekrar gelecek')}</h3>
+    <p class="m"><b>${esc(w.en)}</b> ${sayBtn(w)} = <span class="hand">${esc(w.tr)}</span></p>
+    <p class="ex">${exHtml(w)}</p>${syn}
+    ${!ok&&v?`<p class="syn">Senin seçtiğin: <b>${esc(byId[v].en)}</b> = ${esc(byId[v].tr)}</p>`:''}
+    ${w.hook?`<p class="tip"><b>Akılda tut:</b> ${esc(w.hook)}</p>`:''}${w.note&&(!ok||isNew||!w.hook)?`<p class="tip">${esc(w.note)}</p>`:''}
+    <div class="row"><button class="btn" id="nx">Devam <span class="ent">(Enter)</span></button></div>
+  </div>`;
+  bindSay();
+  document.getElementById('nx').onclick=go;
+  document.getElementById('nx').focus({preventScroll:true});
+  document.getElementById('fb').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  if(!ok&&speakOk)speak(w.id);
+}
+function go(){R.i++;next()}
+
+function summary(){
+  const total=R.ok+R.bad,acc=total?Math.round(R.ok/total*100):0;
+  const miss=R.miss.map(id=>byId[id]);
+  const mode=R.mode,fin=mode==='all'&&passDone()>=words.length;
+  app.innerHTML=`
+  <section class="card pop">
+    <h2 style="margin-top:0;font-size:34px">${fin?`${words.length} kelimenin hepsini bitirdin!`:acc>=90?'Harika tur!':acc>=70?'İyi gidiyor!':'Tekrar ettikçe oturacak'}</h2>
+    <div class="sum"><div><b>%${acc}</b><span>doğruluk</span></div><div><b>+${R.xp}</b><span>XP</span></div><div><b>${R.best}</b><span>en uzun seri</span></div></div>
+    ${miss.length?`<p><b>Bu turda zorlandıkların</b> (yarın yine gelecekler):</p><div class="miss">${miss.map(w=>`<div><b>${esc(w.en)}</b> = <span class="hand">${esc(w.tr)}</span></div>`).join('')}</div>`:'<p>Bu turda hiç hata yapmadın.</p>'}
+    <div class="row"><button class="btn" id="more">${fin?'Baştan bir daha':'Bir tur daha'}</button><button class="btn alt" id="hm">Ana sayfa</button></div>
+  </section>`;
+  R=null;view='sum';if(mode!=='all')keepRound();save();
+  document.getElementById('more').onclick=()=>buildRound(mode==='all'?'all':mode==='hard'&&words.some(w=>(S.w[w.id]?.l||0)>0)?'hard':'normal');
+  document.getElementById('hm').onclick=home;
+}
+
+addEventListener('keydown',e=>{
+  if(!R||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(R.ans&&e.key==='Enter'){e.preventDefault();go();return}
+  if(!R.ans&&!R.hide&&R.opts&&/^[1-4]$/.test(e.key)){const b=app.querySelectorAll('.opt')[e.key-1];if(b)b.click()}
+});
+addEventListener('claude:export',e=>e.detail?.setRows?.('#app',words.map(w=>({'İngilizce':w.en,'Türkçe':w.tr,'Örnek':w.ex.replace(/[{}]/g,''),'Eş anlamlı':w.syn.join(', '),'Kutu':S.w[w.id]?.n?S.w[w.id].b:0}))));
+
+const hot=self.claude?.hot;
+hot?.snapshot?.(()=>({R}));
+const start=async d=>{
+  const h=d&&d.R&&d.R.q?copy(d.R):null;
+  app.innerHTML='<p>İlerlemen yükleniyor…</p>';
+  await connect();setXp();
+  if(h&&h.q.every(i=>byId[i])){R=h;if(R.ans){R.i++;R.ans=null}if(R.i>=R.q.length)summary();else next()}else home();
+};
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
